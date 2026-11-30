@@ -1,0 +1,8 @@
+name = "hanshin-lms-alert"
+main = "worker.js"
+compatibility_date = "2026-11-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hanshin-lms-alert-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
