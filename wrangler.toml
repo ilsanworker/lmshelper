@@ -1,0 +1,12 @@
+name = "hanshin-lms-alert"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hanshin-lms-alert-db"
+database_id = "PASTE_D1_DATABASE_ID"
