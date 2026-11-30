@@ -1,0 +1,15 @@
+name = "hanshin-lms-alert"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+# Git-integrated Workers deploy this Worker script and its static dashboard.
+# D1 is intentionally bound in the Cloudflare dashboard AFTER the first deploy.
+# This avoids placeholder database IDs and duplicate dashboard/config bindings.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Do not add [[d1_databases]] here.
+# After the first successful deploy, add a D1 binding in Worker Settings:
+# Variable name: DB
+# Database: hanshin-lms-alert-db
