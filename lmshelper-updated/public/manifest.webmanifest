@@ -1,0 +1,20 @@
+{
+  "name": "Hanshin LMS Alert",
+  "short_name": "LMS Alert",
+  "description": "한신대 LMS 공지 및 학습 활동 실시간 알림 대시보드",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#315efb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

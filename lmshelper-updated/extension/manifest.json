@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Hanshin LMS Auto Sync",
+  "version": "1.0.0",
+  "description": "한신대 LMS 학습 활동을 백그라운드에서 주기적으로 수집해 Hanshin LMS Alert 대시보드로 자동 전송합니다.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://lms.hs.ac.kr/*",
+    "https://lmshelper.ilsanworker-882.workers.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hanshin LMS Auto Sync"
+  }
+}

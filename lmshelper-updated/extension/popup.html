@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Hanshin LMS Auto Sync</title>
+  <style>
+    :root {
+      --blue: #315efb;
+      --ink: #171923;
+      --muted: #6e7585;
+      --line: #e5e8ef;
+      --bg: #f7f8fa;
+      --green: #15966a;
+      --amber: #b45309;
+      --red: #c2410c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .logo {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .logo b { color: var(--blue); }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #e9ecf3;
+      color: var(--muted);
+    }
+    .badge.ok { background: #e6f7f0; color: var(--green); }
+    .badge.warn { background: #fef3c7; color: var(--amber); }
+    .badge.err { background: #ffedd5; color: var(--red); }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .row + .row { margin-top: 10px; }
+    label {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      margin-top: 4px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 12px;
+      background: #fff;
+    }
+    select.inline { width: auto; margin-top: 0; }
+    .status-msg {
+      font-size: 13px;
+      font-weight: 650;
+      margin: 0 0 4px;
+    }
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    summary {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .field { margin-top: 9px; }
+    .save-btn { margin-top: 9px; width: 100%; }
+    .login-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="logo">Hanshin <b>LMS</b> Sync</div>
+    <span id="statusBadge" class="badge">대기</span>
+  </div>
+
+  <div class="card">
+    <p id="statusMsg" class="status-msg">상태 확인 중…</p>
+    <div id="statusMeta" class="meta">마지막 수집: —</div>
+    <a id="loginLink" class="login-link" href="https://lms.hs.ac.kr" target="_blank" rel="noreferrer" hidden>LMS 로그인 페이지 열기 →</a>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label for="enabled">백그라운드 자동 동기화</label>
+      <input id="enabled" type="checkbox">
+    </div>
+    <div class="row">
+      <label for="interval">동기화 간격</label>
+      <select id="interval" class="inline">
+        <option value="1">1분</option>
+        <option value="3">3분</option>
+        <option value="5">5분</option>
+        <option value="10">10분</option>
+        <option value="30">30분</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="syncBtn" class="primary">지금 동기화</button>
+    <button id="dashBtn">대시보드</button>
+  </div>
+
+  <details>
+    <summary>API / 토큰 설정</summary>
+    <div class="field">
+      <label for="apiUrl">Worker Sync URL</label>
+      <input id="apiUrl" type="text">
+    </div>
+    <div class="field">
+      <label for="token">Collector Token</label>
+      <input id="token" type="password">
+    </div>
+    <button id="saveBtn" class="save-btn">설정 저장</button>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>
